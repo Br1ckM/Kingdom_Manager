@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { GameState, Building, Adventurer, Quest, ActiveQuest, Resources, BuildingType, AdventurerClass } from '../types/game';
+import { GameState, Building, Adventurer, ActiveQuest, Resources, BuildingType, AdventurerClass } from '../types/game';
 import { BUILDINGS } from '../data/buildings';
 import { CLASSES, generateAdventurerName } from '../data/adventurers';
 import { generateQuestPool } from '../data/quests';
@@ -211,7 +211,6 @@ export const useGameStore = create<GameState & GameActions>((set, get) => ({
 
   updateConstructionProgress: () => {
     set((state) => {
-      const now = Date.now();
       const newBuildings = state.buildings.map(building => {
         if (!building.isConstructing) return building;
 
